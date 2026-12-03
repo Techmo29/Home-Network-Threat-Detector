@@ -1,1 +1,689 @@
-#will be landing page
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Network Threat Detector | Real-Time Packet & Scan Monitor</title>
+  <style>
+    :root {
+      --bg-primary: #0b0f17;
+      --bg-secondary: #131926;
+      --bg-card: #1a2234;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --danger: #f43f5e;
+      --success: #10b981;
+      --border: #263147;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 2rem;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 1.55rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #090d16;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Interactive App Window Mockup */
+    .app-window {
+      max-width: 850px;
+      margin: 3.5rem auto 0;
+      background: #e8e6e3;
+      color: #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      border: 1px solid #334155;
+    }
+
+    .titlebar {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+
+    .app-body {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      min-height: 360px;
+    }
+
+    .app-sidebar {
+      background: #dcdad5;
+      border-right: 1px solid #b8b5ae;
+      padding: 1.25rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .app-sidebar h4 {
+      text-align: center;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .nav-btn {
+      display: block;
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 0.45rem;
+      background: #efeeeb;
+      border: 1px solid #a8a59e;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    .nav-btn.active {
+      background: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .status-text {
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #dc2626;
+    }
+
+    .status-text.running {
+      color: #16a34a;
+    }
+
+    .app-content {
+      padding: 1.25rem 1.5rem;
+      background: #eceae6;
+    }
+
+    .app-content h3 {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 0.9rem;
+      color: #0f172a;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .action-bar {
+      text-align: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .tk-btn {
+      padding: 0.4rem 1rem;
+      background: #efeeeb;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: #0f172a;
+    }
+
+    .tk-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .log-box {
+      background: #ffffff;
+      border: 1px solid #9ca3af;
+      padding: 0.75rem;
+      height: 210px;
+      overflow-y: auto;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    .alert-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #9ca3af;
+      font-size: 0.84rem;
+    }
+
+    .alert-table th, .alert-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .alert-table th {
+      background: #dcdad5;
+      font-weight: 600;
+    }
+
+    .sev-high {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .config-form {
+      max-width: 420px;
+      margin: 1rem auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .config-form input {
+      padding: 0.4rem 0.6rem;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.65rem;
+    }
+
+    .card-tag {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Quickstart */
+    .quickstart {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .step {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .step-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    pre {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+
+    footer {
+      padding: 2.25rem 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      .app-body {
+        grid-template-columns: 1fr;
+      }
+      .app-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #b8b5ae;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        Home Network Threat Detector
+      </a>
+      <nav class="nav-links">
+        <a href="#features">How It Works</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://github.com/Techmo29/Home-Network-Threat-Detector" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Python · Scapy · Tkinter Desktop GUI</div>
+        <h1>Real-Time Packet Sniffing &amp; <span>Port Scan Detection</span></h1>
+        <p>
+          A lightweight desktop intrusion detector that monitors your local network interface in real time,
+          flags high packet-rate bursts and port scans, and logs security alerts with zero-config simulation fallback.
+        </p>
+        <div class="cta-group">
+          <a href="https://github.com/Techmo29/Home-Network-Threat-Detector" target="_blank" rel="noopener" class="btn btn-primary">
+            View Source on GitHub
+          </a>
+          <a href="#quickstart" class="btn btn-secondary">
+            Run Locally
+          </a>
+        </div>
+
+        <!-- Interactive GUI Preview matching app-gui.py -->
+        <div class="app-window">
+          <div class="titlebar">
+            <div class="window-dots">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+            </div>
+            <span>Home Network Threat Detector (app-gui.py)</span>
+            <span>850×520</span>
+          </div>
+
+          <div class="app-body">
+            <div class="app-sidebar">
+              <div>
+                <h4>Navigation</h4>
+                <button class="nav-btn active" onclick="switchTab('dashboard', this)">Dashboard</button>
+                <button class="nav-btn" onclick="switchTab('alerts', this)">Alert Logs</button>
+                <button class="nav-btn" onclick="switchTab('config', this)">Configuration</button>
+              </div>
+              <div id="statusLabel" class="status-text">Status: Stopped</div>
+            </div>
+
+            <div class="app-content">
+              <!-- DashboardFrame -->
+              <div id="panel-dashboard" class="view-panel active">
+                <h3>Threat Detector Dashboard</h3>
+                <div class="action-bar">
+                  <button id="toggleBtn" class="tk-btn" onclick="toggleSim()">Start Monitoring</button>
+                </div>
+                <div id="logBox" class="log-box">
+                  Click "Start Monitoring" to test live packet threshold alerts...<br>
+                </div>
+              </div>
+
+              <!-- AlertsFrame -->
+              <div id="panel-alerts" class="view-panel">
+                <h3>Alert History</h3>
+                <table class="alert-table">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>Severity</th>
+                      <th>Description</th>
+                      <th>Source IP</th>
+                    </tr>
+                  </thead>
+                  <tbody id="alertBody">
+                    <tr>
+                      <td>10:42:15</td>
+                      <td class="sev-high">HIGH</td>
+                      <td>Unauthorized Port Scan</td>
+                      <td>192.168.1.50</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- ConfigFrame -->
+              <div id="panel-config" class="view-panel">
+                <h3>Configuration Settings</h3>
+                <div class="config-form">
+                  <label for="ifaceInput">Network Interface:</label>
+                  <input id="ifaceInput" type="text" value="eth0" />
+                  <label for="threshInput">Scan Threshold (packets/sec):</label>
+                  <input id="threshInput" type="number" value="50" />
+                  <div></div>
+                  <button class="tk-btn" onclick="saveDemoConfig()">Save Configuration</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for Local Network Visibility</h2>
+          <p>Designed around multi-threaded packet inspection and clean separation between sniffing and UI rendering.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <span class="card-tag">scapy.all.sniff</span>
+            <h3>Per-Second Packet Rate Tracking</h3>
+            <p>Inspects live IP headers in a background daemon thread, tracking per-source packet rates every second and firing HIGH alerts when traffic exceeds your configured threshold.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">Graceful Fallback</span>
+            <h3>Automatic Simulation Mode</h3>
+            <p>If Scapy isn't installed or raw socket permissions are unavailable, the app seamlessly falls back to simulation mode so you can test the UI and alert workflows anywhere.</p>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">config.json</span>
+            <h3>Persistent Interface &amp; Thresholds</h3>
+            <p>Configure your target network interface (e.g., <code>eth0</code>, <code>en0</code>, <code>wlan0</code>) and packets-per-second threshold directly from the GUI and persist settings to <code>config.json</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="quickstart">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quick Start</h2>
+          <p>Launch the desktop interface on Linux, macOS, or Windows.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-label">1. Clone the Repository</div>
+            <pre>git clone https://github.com/Techmo29/Home-Network-Threat-Detector.git
+cd Home-Network-Threat-Detector</pre>
+          </div>
+
+          <div class="step">
+            <div class="step-label">2. Install Scapy</div>
+            <pre>pip install scapy</pre>
+          </div>
+
+          <div class="step">
+            <div class="step-label">3. Run the Desktop App</div>
+            <pre># Root / Administrator privileges are required for live packet sniffing
+sudo python3 app-gui.py</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Developed by <a href="https://github.com/Techmo29" target="_blank" rel="noopener">Techmo29</a> ·
+        <a href="https://github.com/Techmo29/Home-Network-Threat-Detector" target="_blank" rel="noopener">Home-Network-Threat-Detector</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    let monitoring = false;
+    let simTimer = null;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function toggleSim() {
+      const btn = document.getElementById('toggleBtn');
+      const status = document.getElementById('statusLabel');
+      const logBox = document.getElementById('logBox');
+      const iface = document.getElementById('ifaceInput').value || 'eth0';
+      const thresh = document.getElementById('threshInput').value || '50';
+
+      monitoring = !monitoring;
+
+      if (monitoring) {
+        btn.textContent = 'Stop Monitoring';
+        status.textContent = 'Status: Running';
+        status.classList.add('running');
+        logBox.innerHTML += `Starting threat detection on interface: ${iface} (Threshold: ${thresh} pkts/sec)<br>`;
+        logBox.scrollTop = logBox.scrollHeight;
+
+        simTimer = setInterval(() => {
+          const now = new Date().toTimeString().split(' ')[0];
+          if (Math.random() > 0.65) {
+            const ip = `192.168.1.${Math.floor(Math.random() * 200) + 10}`;
+            logBox.innerHTML += `[${now}] ALERT: High traffic from ${ip}<br>`;
+            const tbody = document.getElementById('alertBody');
+            const row = `<tr><td>${now}</td><td class="sev-high">HIGH</td><td>High Packet Rate / Potential Port Scan</td><td>${ip}</td></tr>`;
+            tbody.insertAdjacentHTML('afterbegin', row);
+          } else {
+            logBox.innerHTML += `[${now}] Sniffing packets on ${iface} — traffic normal...<br>`;
+          }
+          logBox.scrollTop = logBox.scrollHeight;
+        }, 1800);
+      } else {
+        btn.textContent = 'Start Monitoring';
+        status.textContent = 'Status: Stopped';
+        status.classList.remove('running');
+        clearInterval(simTimer);
+      }
+    }
+
+    function saveDemoConfig() {
+      const iface = document.getElementById('ifaceInput').value;
+      const thresh = document.getElementById('threshInput').value;
+      alert(`Configuration saved to config.json:\n{\n  "interface": "${iface}",\n  "threshold": "${thresh}"\n}`);
+    }
+  </script>
+
+</body>
+</html>
