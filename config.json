@@ -10,7 +10,7 @@
     "traffic_spike_threshold_mb": 50.0
   },
   "alerts": {
-    "log_file": "threat_detector.log",
+    "log_file": "threats.log",
     "log_level": "WARNING",
     "desktop_notifications_enabled": true
   }
